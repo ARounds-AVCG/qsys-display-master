@@ -3,8 +3,8 @@
 
 PluginInfo = {
   Name = "AVCG~Display Master",
-  Version = "1.0.37",
-  BuildVersion = "1.0.37",
+  Version = "1.0.38",
+  BuildVersion = "1.0.38",
   Id = "avcg.display.master",
   Author = "Anthony Rounds, AV Control Group",
   Manufacturer = "AV Control Group",
@@ -16,7 +16,7 @@ function GetPrettyName(props)
 end
 
 function GetColor(props)
-  return { 10, 18, 32 }
+  return { 11, 20, 28 }
 end
 
 function GetProperties()
@@ -135,9 +135,9 @@ function GetControlLayout(props)
       Position = { x, y },
       Size = { w, h },
       FontSize = 12,
-      Color = { 0, 200, 230 },
-      Fill = { 12, 24, 42 },
-      StrokeColor = { 32, 110, 150 },
+      Color = { 53, 196, 239 },
+      Fill = { 11, 20, 28 },
+      StrokeColor = { 21, 35, 48 },
       StrokeWidth = 1,
       CornerRadius = 6,
     }
@@ -151,7 +151,7 @@ function GetControlLayout(props)
       Size = { w or 78, 14 },
       FontSize = 10,
       HTextAlign = "Left",
-      Color = { 150, 190, 210 },
+      Color = { 220, 223, 232 },
     }
   end
 
@@ -163,8 +163,8 @@ function GetControlLayout(props)
       Size = { w, h or 20 },
       FontSize = 10,
       HTextAlign = "Left",
-      Color = { 10, 22, 40 },
-      TextColor = { 80, 220, 240 },
+      Color = { 11, 20, 28 },
+      TextColor = { 220, 223, 232 },
       TextBoxStyle = "Normal",
       CornerRadius = 4,
     }
@@ -180,11 +180,11 @@ function GetControlLayout(props)
       Size = { w, 24 },
       FontSize = 9,
       CornerRadius = 4,
-      Color = { 0, 150, 220 },
-      OffColor = { 16, 36, 58 },
+      Color = { 0, 60, 113 },
+      OffColor = { 21, 35, 48 },
       UnlinkOffColor = true,
-      TextColor = { 230, 245, 255 },
-      StrokeColor = { 40, 130, 180 },
+      TextColor = { 220, 223, 232 },
+      StrokeColor = { 21, 35, 48 },
       StrokeWidth = 1,
     }
   end
@@ -206,8 +206,8 @@ function GetControlLayout(props)
     Style = "Led",
     Position = { 374, 73 },
     Size = { 14, 14 },
-    Color = { 0, 210, 120 },
-    OffColor = { 40, 60, 70 },
+    Color = { 77, 243, 121 },
+    OffColor = { 21, 35, 48 },
     UnlinkOffColor = true,
   }
   label("Make Model", 14, 96)
@@ -270,7 +270,7 @@ function GetControlLayout(props)
     Style = "Fader",
     Position = { 740, 166 },
     Size = { 200, 22 },
-    Color = { 0, 170, 230 },
+    Color = { 53, 196, 239 },
   }
 
   button("Mute", 740, 200, 70, "MUTE", "Mute")
@@ -285,8 +285,8 @@ function GetControlLayout(props)
     FontSize = 10,
     HTextAlign = "Left",
     VTextAlign = "Top",
-    Color = { 8, 16, 30 },
-    TextColor = { 140, 220, 240 },
+    Color = { 11, 20, 28 },
+    TextColor = { 220, 223, 232 },
     TextBoxStyle = "Normal",
     CornerRadius = 4,
   }
@@ -1687,7 +1687,7 @@ local function PushFeedback()
 
   SetBool("CommsOk",   Status.comms_ok)
   SetBool("CommsFail", not Status.comms_ok)
-  SetColor("CommsOk",   Status.comms_ok and "green" or "gray")
+  SetColor("CommsOk",   Status.comms_ok and { 77, 243, 121 } or { 21, 35, 48 })
   SetColor("CommsFail", Status.comms_ok and "gray"  or "red")
 
   if Display then
