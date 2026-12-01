@@ -3,12 +3,12 @@
 
 PluginInfo = {
   Name = "AVCG~Display Master",
-  Version = "1.0.42",
-  BuildVersion = "1.0.42",
+  Version = "1.0.43",
+  BuildVersion = "1.0.43",
   Id = "avcg.display.master",
   Author = "Anthony Rounds, AV Control Group",
   Manufacturer = "AV Control Group",
-  Description = "Display and projector control. v1.0.42."
+  Description = "Display and projector control. v1.0.43."
 }
 
 function GetPrettyName(props)
@@ -175,7 +175,6 @@ function GetControlLayout(props)
       TextColor = { 220, 223, 232 },
       TextBoxStyle = "Normal",
       CornerRadius = 4,
-      Margin = 6,
     }
   end
 
@@ -198,8 +197,8 @@ function GetControlLayout(props)
     }
   end
 
-  group("MODULE INFO", 6, 26, 418, 246)
-  group("CONNECTION", 430, 26, 248, 246)
+  group("MODULE INFO", 6, 26, 378, 246)
+  group("CONNECTION", 392, 26, 284, 246)
   group("CONTROL", 684, 26, 306, 246)
   group("LOG", 6, 280, 984, 268)
 
@@ -207,84 +206,83 @@ function GetControlLayout(props)
   field("Model", 90, 2, 594, 22, "ComboBox")
 
   label("Module Info", 14, 64)
-  field("ModuleInfo", 96, 62, 310, 20)
+  field("ModuleInfo", 96, 62, 250, 20)
   label("Conn Status", 14, 88)
-  field("ConnStatus", 96, 86, 270, 20)
+  field("ConnStatus", 96, 86, 230, 20)
   layout["CommsOk"] = {
     PrettyName = "Comms OK",
     Style = "Led",
-    Position = { 374, 89 },
+    Position = { 336, 89 },
     Size = { 14, 14 },
     Color = { 77, 243, 121 },
     OffColor = { 21, 35, 48 },
     UnlinkOffColor = true,
   }
   label("Make Model", 14, 112)
-  field("MakeModel", 96, 110, 310, 20)
+  field("MakeModel", 96, 110, 250, 20)
   label("Status", 14, 136)
-  field("Status", 96, 134, 310, 20)
+  field("Status", 96, 134, 250, 20)
   label("Tx Log", 14, 160)
-  field("TxLog", 96, 158, 310, 20)
+  field("TxLog", 96, 158, 250, 20)
   label("Rx Log", 14, 184)
-  field("RxLog", 96, 182, 310, 20)
+  field("RxLog", 96, 182, 250, 20)
   label("Debug", 14, 208)
-  field("DebugText", 96, 206, 310, 20)
-  label("Power", 14, 232, 40)
-  field("PowerState", 54, 230, 70, 20)
-  label("Lamp", 130, 232, 36)
-  field("LampHours", 166, 230, 60, 20)
-  label("Vol %", 232, 232, 36)
-  field("VolumeFb", 268, 230, 44, 20)
+  field("DebugText", 96, 206, 250, 20)
+  label("Power", 14, 232, 48)
+  field("PowerState", 64, 230, 70, 20)
+  label("Lamp", 140, 232, 40)
+  field("LampHours", 180, 230, 60, 20)
+  label("Vol %", 246, 232, 44)
+  field("VolumeFb", 292, 230, 44, 20)
 
-  label("IP Address", 438, 64)
-  field("IPAddress", 518, 62, 148, 20)
-  label("IP Port", 438, 88)
-  field("IPPort", 518, 86, 148, 20)
-  label("Baud", 438, 112)
-  field("Baud", 518, 110, 148, 20)
-  label("Password", 438, 136)
-  field("Password", 518, 134, 148, 20)
-  button("PollingEnable", 438, 164, 74, "POLLING", "Polling")
-  button("DebugEnable", 438, 192, 74, "DEBUG", "Debug")
-  button("Handshake", 438, 220, 74, "HANDSHAKE", "Handshake")
-  button("Connect", 518, 164, 148, "CONNECT", "Connect")
-  button("Disconnect", 518, 192, 148, "DISCONNECT", "Disconnect")
-  button("Reinit", 518, 220, 70, "REINIT", "Reinit")
-  button("Clear Logs", 592, 220, 74, "CLEAR", "Clear Logs")
+  label("IP Address", 402, 64, 84)
+  field("IPAddress", 490, 62, 172, 20)
+  label("IP Port", 402, 88, 84)
+  field("IPPort", 490, 86, 172, 20)
+  label("Baud", 402, 112, 84)
+  field("Baud", 490, 110, 172, 20)
+  label("Password", 402, 136, 84)
+  field("Password", 490, 134, 172, 20)
+  button("PollingEnable", 402, 164, 80, "POLLING", "Polling")
+  button("DebugEnable", 402, 192, 80, "DEBUG", "Debug")
+  button("Handshake", 402, 220, 80, "HANDSHAKE", "Handshake")
+  button("Connect", 490, 164, 172, "CONNECT", "Connect")
+  button("Disconnect", 490, 192, 172, "DISCONNECT", "Disconnect")
+  button("Reinit", 490, 220, 82, "REINIT", "Reinit")
+  button("Clear Logs", 578, 220, 84, "CLEAR", "Clear Logs")
 
-  label("Power", 692, 64, 44)
-  button("Power 1", 740, 60, 70, "OFF", "Power Off")
-  button("Power 2", 814, 60, 70, "ON", "Power On")
-  button("Power 3", 888, 60, 84, "TOGGLE", "Power Toggle")
+  label("Power", 692, 64, 52)
+  button("Power 1", 748, 60, 74, "OFF", "Power Off")
+  button("Power 2", 828, 60, 74, "ON", "Power On")
+  button("Power 3", 908, 60, 74, "TOGGLE", "Power Toggle")
 
-  label("Input", 692, 96, 44)
-  local inputLegend = { "HDMI 1", "HDMI 2", "HDMI 3", "HDBASET", "MIRROR", "SDI" }
+  label("Input", 692, 96, 52)
+  local inputLegend = { "HDMI 1", "HDMI 2", "HDMI 3", "HDBASET", "MIRRORING", "SDI" }
   local inputPos = {
-    { 740, 92 }, { 814, 92 }, { 888, 92 },
-    { 740, 120 }, { 814, 120 }, { 898, 120 },
+    { 748, 92 }, { 828, 92 }, { 908, 92 },
+    { 748, 120 }, { 828, 120 }, { 908, 120 },
   }
-  local inputW = { 70, 70, 70, 70, 80, 68 }
   for i = 1, 6 do
-    button("Input " .. i, inputPos[i][1], inputPos[i][2], inputW[i], inputLegend[i], "Input " .. i)
+    button("Input " .. i, inputPos[i][1], inputPos[i][2], 74, inputLegend[i], "Input " .. i)
   end
 
-  label("Volume", 692, 156, 44)
-  button("Volume 1", 740, 152, 70, "UP", "Volume Up")
-  button("Volume 2", 814, 152, 70, "DOWN", "Volume Down")
-  button("Volume 3", 888, 152, 84, "DEFAULT", "Volume Default")
+  label("Volume", 692, 156, 52)
+  button("Volume 1", 748, 152, 74, "UP", "Volume Up")
+  button("Volume 2", 828, 152, 74, "DOWN", "Volume Down")
+  button("Volume 3", 908, 152, 74, "DEFAULT", "Volume Default")
 
-  label("Level", 692, 186, 44)
+  label("Level", 692, 186, 52)
   layout["VolumeLevel"] = {
     PrettyName = "Volume Level",
     Style = "Fader",
-    Position = { 740, 182 },
-    Size = { 200, 22 },
+    Position = { 748, 182 },
+    Size = { 234, 22 },
     Color = { 53, 196, 239 },
   }
 
-  button("Mute", 740, 216, 70, "MUTE", "Mute")
-  button("AVMute", 814, 216, 80, "AV MUTE", "AV Mute")
-  button("Freeze", 898, 216, 74, "FREEZE", "Freeze")
+  button("Mute", 748, 216, 74, "MUTE", "Mute")
+  button("AVMute", 828, 216, 74, "AV MUTE", "AV Mute")
+  button("Freeze", 908, 216, 74, "FREEZE", "Freeze")
 
   layout["EventLog"] = {
     PrettyName = "Event Log",
@@ -298,13 +296,12 @@ function GetControlLayout(props)
     TextColor = { 220, 223, 232 },
     TextBoxStyle = "Normal",
     CornerRadius = 4,
-    Margin = 6,
   }
-  label("Command", 16, 480, 60)
-  field("Command", 80, 478, 760, 22)
+  label("Command", 16, 480, 70)
+  field("Command", 90, 478, 750, 22)
   button("SendCommand", 848, 476, 120, "SEND", "Send Command")
-  label("Passthru", 16, 508, 60)
-  field("Passthru", 80, 506, 760, 22)
+  label("Passthru", 16, 508, 70)
+  field("Passthru", 90, 506, 750, 22)
   button("SendPassthru", 848, 504, 120, "PASSTHRU", "Send Passthru")
 
   return layout, graphics
@@ -318,7 +315,7 @@ if Controls then
 --------------------------------------------------------------------------------
 -- CONSTANTS
 --------------------------------------------------------------------------------
-local VERSION       = "1.0.42"
+local VERSION       = "1.0.43"
 local MODULE_NAME   = "AVCG-Display Master"
 
 local PWR = { OFF = 0, ON = 1, WARMING = 2, COOLING = 3, FAIL = 4 }
