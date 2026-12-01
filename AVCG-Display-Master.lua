@@ -5,7 +5,7 @@
 --------------------------------------------------------------------------------
 -- CONSTANTS
 --------------------------------------------------------------------------------
-local VERSION       = "1.0.44"
+local VERSION       = "1.0.45"
 local MODULE_NAME   = "AVCG-Display Master"
 
 local PWR = { OFF = 0, ON = 1, WARMING = 2, COOLING = 3, FAIL = 4 }
@@ -2032,6 +2032,13 @@ local function ApplyModel(key)
   SetString("MakeModel", proto.make .. " " .. proto.model)
   SetValue("IPPort", proto.port)
   SetString("IPPort", tostring(proto.port))
+  local serial = proto.transport == MODE.SERIAL
+  SetInvisible("IpAddrTitle", serial)
+  SetInvisible("IPAddress", serial)
+  SetInvisible("IpPortTitle", serial)
+  SetInvisible("IPPort", serial)
+  SetInvisible("BaudTitle", not serial)
+  SetInvisible("Baud", not serial)
   Notify("DISPLAY SET IS " .. key)
   Notify("DISPLAY MAKE = " .. proto.make)
   Notify("DISPLAY MODEL = " .. proto.model)
@@ -2635,6 +2642,9 @@ end
 BindUI()
 
 SetString("ModuleInfo", MODULE_NAME .. "  v" .. VERSION)
+SetString("IpAddrTitle", "IP ADDRESS")
+SetString("IpPortTitle", "IP PORT")
+SetString("BaudTitle", "BAUD RATE OVERRIDE")
 SetBool("PollingEnable", Polling)
 SetBool("DebugEnable", DebugOn)
 PushFeedback()
