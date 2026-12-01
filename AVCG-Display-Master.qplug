@@ -3,8 +3,8 @@
 
 PluginInfo = {
   Name = "AVCG~Display Master",
-  Version = "1.0.38",
-  BuildVersion = "1.0.38",
+  Version = "1.0.39",
+  BuildVersion = "1.0.39",
   Id = "avcg.display.master",
   Author = "Anthony Rounds, AV Control Group",
   Manufacturer = "AV Control Group",
@@ -16,7 +16,7 @@ function GetPrettyName(props)
 end
 
 function GetColor(props)
-  return { 11, 20, 28 }
+  return { 11, 21, 31 }
 end
 
 function GetProperties()
@@ -131,15 +131,23 @@ function GetControlLayout(props)
   local function group(text, x, y, w, h)
     graphics[#graphics + 1] = {
       Type = "GroupBox",
-      Text = text,
+      Text = "",
       Position = { x, y },
       Size = { w, h },
       FontSize = 12,
-      Color = { 53, 196, 239 },
-      Fill = { 11, 20, 28 },
+      Fill = { 11, 21, 31 },
       StrokeColor = { 21, 35, 48 },
       StrokeWidth = 1,
       CornerRadius = 6,
+    }
+    graphics[#graphics + 1] = {
+      Type = "Text",
+      Text = text,
+      Position = { x + 10, y + 4 },
+      Size = { 180, 16 },
+      FontSize = 12,
+      HTextAlign = "Left",
+      Color = { 53, 196, 239 },
     }
   end
 
@@ -163,7 +171,7 @@ function GetControlLayout(props)
       Size = { w, h or 20 },
       FontSize = 10,
       HTextAlign = "Left",
-      Color = { 11, 20, 28 },
+      Color = { 8, 20, 32 },
       TextColor = { 220, 223, 232 },
       TextBoxStyle = "Normal",
       CornerRadius = 4,
@@ -285,7 +293,7 @@ function GetControlLayout(props)
     FontSize = 10,
     HTextAlign = "Left",
     VTextAlign = "Top",
-    Color = { 11, 20, 28 },
+    Color = { 8, 20, 32 },
     TextColor = { 220, 223, 232 },
     TextBoxStyle = "Normal",
     CornerRadius = 4,
