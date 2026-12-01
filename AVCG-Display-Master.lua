@@ -1384,7 +1384,7 @@ local function PushFeedback()
 
   SetBool("CommsOk",   Status.comms_ok)
   SetBool("CommsFail", not Status.comms_ok)
-  SetColor("CommsOk",   Status.comms_ok and { 77, 243, 121 } or { 21, 35, 48 })
+  SetColor("CommsOk",   Status.comms_ok and "#4df379" or "#152330")
   SetColor("CommsFail", Status.comms_ok and "gray"  or "red")
 
   if Display then
